@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxury Cars - Comércio de Automóveis de Luxo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Container de Alertas -->
+  <div id="alertContainer"></div>
+
+  <!-- Container de Login -->
+  <div class="login-container">
+    <div class="login-box">
+      <h1 class="login-title">🏎️ Luxury Cars</h1>
+      <p class="login-subtitle">Comércio de Automóveis de Luxo</p>
+
+      <!-- Abas de Login/Registro -->
+      <div style="display: flex; gap: 10px; margin-bottom: 30px; border-bottom: 2px solid var(--border-color);">
+        <button id="loginTab" class="tab-btn" style="flex: 1; padding: 10px; background: none; border: none; color: var(--secondary-color); font-weight: bold; cursor: pointer; border-bottom: 2px solid var(--secondary-color);">
+          Login
+        </button>
+        <button id="registerTab" class="tab-btn" style="flex: 1; padding: 10px; background: none; border: none; color: #666; font-weight: bold; cursor: pointer; transition: all 0.3s ease;">
+          Registrar
+        </button>
+      </div>
+
+      <!-- Formulário de Login -->
+      <form id="loginForm" style="display: block;">
+        <div class="form-group">
+          <label for="username">Usuário</label>
+          <input type="text" id="username" placeholder="Digite seu usuário" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Senha</label>
+          <input type="password" id="password" placeholder="Digite sua senha" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Entrar</button>
+      </form>
+
+      <!-- Formulário de Registro -->
+      <form id="registerForm" style="display: none;">
+        <div class="form-group">
+          <label for="regUsername">Usuário</label>
+          <input type="text" id="regUsername" placeholder="Escolha um usuário" required>
+        </div>
+
+        <div class="form-group">
+          <label for="regEmail">Email</label>
+          <input type="email" id="regEmail" placeholder="Digite seu email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="regPassword">Senha</label>
+          <input type="password" id="regPassword" placeholder="Crie uma senha" required>
+        </div>
+
+        <div class="form-group">
+          <label for="regConfirmPassword">Confirmar Senha</label>
+          <input type="password" id="regConfirmPassword" placeholder="Confirme sua senha" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Registrar</button>
+      </form>
+
+      <!-- Informações de Teste -->
+      <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--border-color); font-size: 12px; color: #666;">
+        <p style="margin-bottom: 10px;"><strong>Contas de Teste:</strong></p>
+        <p>👤 Usuário: <code style="background: #0a0a0a; padding: 2px 6px; border-radius: 3px;">admin</code></p>
+        <p>🔐 Senha: <code style="background: #0a0a0a; padding: 2px 6px; border-radius: 3px;">admin123</code></p>
+        <p style="margin-top: 10px;">👤 Usuário: <code style="background: #0a0a0a; padding: 2px 6px; border-radius: 3px;">user</code></p>
+        <p>🔐 Senha: <code style="background: #0a0a0a; padding: 2px 6px; border-radius: 3px;">user123</code></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="auth.js"></script>
+  <script src="vehicles.js"></script>
+  <script src="ui.js"></script>
+
+  <script>
+    // Alternar entre abas de login e registro
+    const loginTab = document.getElementById('loginTab');
+    const registerTab = document.getElementById('registerTab');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+
+    loginTab.addEventListener('click', () => {
+      loginForm.style.display = 'block';
+      registerForm.style.display = 'none';
+      loginTab.style.color = 'var(--secondary-color)';
+      loginTab.style.borderBottom = '2px solid var(--secondary-color)';
+      registerTab.style.color = '#666';
+      registerTab.style.borderBottom = 'none';
+    });
+
+    registerTab.addEventListener('click', () => {
+      loginForm.style.display = 'none';
+      registerForm.style.display = 'block';
+      registerTab.style.color = 'var(--secondary-color)';
+      registerTab.style.borderBottom = '2px solid var(--secondary-color)';
+      loginTab.style.color = '#666';
+      loginTab.style.borderBottom = 'none';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Luxury Cars</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Container de Alertas -->
+  <div id="alertContainer"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">🏎️ Luxury Cars</div>
+        
+        <nav class="nav-menu">
+          <a href="dashboard.html">Catálogo</a>
+          <a href="orders.html">Meus Pedidos</a>
+          <a href="#cart" onclick="document.getElementById('cartSection').scrollIntoView({behavior: 'smooth'})">
+            🛒 Carrinho <span id="cartCount" style="display: none; background: var(--secondary-color); color: var(--primary-color); border-radius: 50%; width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold;">0</span>
+          </a>
+          <button id="logoutBtn" class="btn btn-secondary">Sair</button>
+        </nav>
+
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <span id="userInfo">Usuário</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dashboard Principal -->
+  <main class="dashboard">
+    <div class="container">
+      <!-- Cabeçalho do Dashboard -->
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">Catálogo de Automóveis de Luxo</h1>
+        <p class="dashboard-subtitle">Explore nossa exclusiva coleção de veículos premium</p>
+      </div>
+
+      <!-- Grid de Veículos -->
+      <div id="vehiclesGrid" class="vehicles-grid">
+        <!-- Veículos serão renderizados aqui via JavaScript -->
+      </div>
+
+      <!-- Seção do Carrinho -->
+      <section id="cartSection">
+        <div class="cart-container">
+          <h2 class="cart-title">🛒 Seu Carrinho</h2>
+          
+          <div id="cartEmpty" class="cart-empty">
+            Seu carrinho está vazio. Adicione veículos para começar!
+          </div>
+
+          <div id="cartItems" class="cart-items">
+            <!-- Itens do carrinho serão renderizados aqui -->
+          </div>
+
+          <div id="cartSummary" class="cart-summary" style="display: none;">
+            <div id="cartTotal" class="cart-total">Total: R$ 0,00</div>
+            <button id="checkoutBtn" class="btn-checkout" disabled>Finalizar Compra</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal de Detalhes do Veículo -->
+  <div id="vehicleModal" class="modal">
+    <div class="modal-content">
+      <!-- Conteúdo será renderizado via JavaScript -->
+    </div>
+  </div>
+
+  <!-- Modal de Pedido Confirmado -->
+  <div id="orderModal" class="modal">
+    <div class="modal-content">
+      <!-- Conteúdo será renderizado via JavaScript -->
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Sobre Nós</h3>
+          <p>Luxury Cars é a plataforma líder em comércio de automóveis de luxo, oferecendo as melhores marcas do mundo.</p>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Contato</h3>
+          <p>📧 contato@luxurycars.com</p>
+          <p>📞 +55 (11) 9999-9999</p>
+          <p>📍 São Paulo, SP - Brasil</p>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Links Rápidos</h3>
+          <a href="#about">Sobre</a>
+          <a href="#contact">Contato</a>
+          <a href="#privacy">Privacidade</a>
+          <a href="#terms">Termos</a>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2024 Luxury Cars. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="auth.js"></script>
+  <script src="vehicles.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verificação 2FA - Luxury Cars</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Container de Alertas -->
+  <div id="alertContainer"></div>
+
+  <!-- Container de 2FA -->
+  <div class="twofa-container">
+    <div class="twofa-box">
+      <h1 class="twofa-title">🔐 Verificação 2FA</h1>
+      <p class="twofa-subtitle">Digite o código de 6 dígitos enviado</p>
+
+      <form id="twoFAForm">
+        <div class="form-group">
+          <label for="twoFACode">Código de Autenticação</label>
+          <input 
+            type="text" 
+            id="twoFACode" 
+            placeholder="000000" 
+            maxlength="6" 
+            pattern="[0-9]{6}"
+            inputmode="numeric"
+            required
+            style="text-align: center; font-size: 24px; letter-spacing: 10px;"
+          >
+        </div>
+
+        <button type="submit" class="btn btn-primary">Verificar Código</button>
+      </form>
+
+      <div style="margin-top: 30px; text-align: center;">
+        <p style="color: #999; font-size: 12px; margin-bottom: 15px;">Não recebeu o código?</p>
+        <button type="button" class="btn btn-secondary" onclick="location.href='index.html'">Voltar ao Login</button>
+      </div>
+
+      <!-- Informação de Teste -->
+      <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--border-color); font-size: 12px; color: #666; text-align: center;">
+        <p style="margin-bottom: 5px;"><strong>⚠️ Modo de Teste</strong></p>
+        <p>O código 2FA será exibido no console do navegador (F12)</p>
+        <p style="margin-top: 10px;">Códigos de teste:</p>
+        <p>👤 admin: <code style="background: #0a0a0a; padding: 2px 6px; border-radius: 3px;">123456</code></p>
+        <p>👤 user: <code style="background: #0a0a0a; padding: 2px 6px; border-radius: 3px;">654321</code></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="auth.js"></script>
+  <script src="vehicles.js"></script>
+  <script src="ui.js"></script>
+
+  <script>
+    // Permitir apenas números no input
+    const twoFAInput = document.getElementById('twoFACode');
+    
+    twoFAInput.addEventListener('input', (e) => {
+      e.target.value = e.target.value.replace(/[^0-9]/g, '').slice(0, 6);
+    });
+
+    // Auto-focar no input ao carregar
+    document.addEventListener('DOMContentLoaded', () => {
+      twoFAInput.focus();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meus Pedidos - Luxury Cars</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Container de Alertas -->
+  <div id="alertContainer"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">🏎️ Luxury Cars</div>
+        
+        <nav class="nav-menu">
+          <a href="dashboard.html">Catálogo</a>
+          <a href="orders.html">Meus Pedidos</a>
+          <a href="dashboard.html#cart">
+            🛒 Carrinho <span id="cartCount" style="display: none; background: var(--secondary-color); color: var(--primary-color); border-radius: 50%; width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold;">0</span>
+          </a>
+          <button id="logoutBtn" class="btn btn-secondary">Sair</button>
+        </nav>
+
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <span id="userInfo">Usuário</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Página de Pedidos -->
+  <main class="dashboard">
+    <div class="container">
+      <!-- Cabeçalho -->
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">Meus Pedidos</h1>
+        <p class="dashboard-subtitle">Acompanhe o status de suas compras</p>
+      </div>
+
+      <!-- Container de Pedidos -->
+      <div id="ordersContainer" style="margin-bottom: 50px;">
+        <!-- Pedidos serão renderizados aqui via JavaScript -->
+      </div>
+
+      <!-- Botão de Voltar -->
+      <div style="text-align: center; margin-bottom: 50px;">
+        <a href="dashboard.html" class="btn btn-primary" style="display: inline-block; text-decoration: none; padding: 12px 30px;">
+          ← Voltar ao Catálogo
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Sobre Nós</h3>
+          <p>Luxury Cars é a plataforma líder em comércio de automóveis de luxo, oferecendo as melhores marcas do mundo.</p>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Contato</h3>
+          <p>📧 contato@luxurycars.com</p>
+          <p>📞 +55 (11) 9999-9999</p>
+          <p>📍 São Paulo, SP - Brasil</p>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Links Rápidos</h3>
+          <a href="#about">Sobre</a>
+          <a href="#contact">Contato</a>
+          <a href="#privacy">Privacidade</a>
+          <a href="#terms">Termos</a>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2024 Luxury Cars. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="auth.js"></script>
+  <script src="vehicles.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
